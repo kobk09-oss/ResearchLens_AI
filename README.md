@@ -1,4 +1,4 @@
-# ResearchLens AI | v1.0.1
+# ResearchLens AI | v1.0.2
 
 **Literature Discovery, Evidence Extraction and Research Knowledge Management for Chemical Engineering**
 
@@ -76,7 +76,7 @@ Local JSON만 사용한다면 이 절차를 건너뛰어도 됩니다. Drive를 
 
 검색 모드: Full Process(전체 공정), Unit Operation(단위공정), Process Integration(여러 단위공정 관련 문헌 탐색), Data Gap Search(부족한 데이터 탐색). Process Integration은 검색 모드이며 별도의 공정 통합 개발 단계가 아닙니다.
 
-기본 검색은 최근 4년, JCR Q1 및 IF ≥ 5 선호이며 필수 제한은 아닙니다. Objective가 있으면 목적 충족도와 목표 데이터 확인 여부에 총 55점을 배정합니다. 확인되지 않은 정보는 추정하지 않습니다.
+기본 검색은 최근 4년, JCR Q1 및 IF ≥ 5 선호이며 필수 제한은 아닙니다. Objective는 검색 우선순위와 평가 근거에 반영하며 점수 항목과 JSON 구조는 동일하게 유지합니다. 확인되지 않은 정보는 추정하지 않습니다.
 
 1. Local JSON 또는 Google Drive를 선택합니다. Drive는 새 검색 JSON 한 개 저장 동의란을 체크합니다.
 2. Generate Search Request → Copy Request → AI 열기. Skill을 선택한 채팅에 요청을 붙여넣습니다.
@@ -152,7 +152,7 @@ Analysis JSON을 Dashboard의 Phase 2 파일 선택란에 불러옵니다. 실�
 | 누적 저장 | 기존 행 유지 및 새 근거 추가 | Pass / Fail |
 | Drive (선택) | 승인된 신규 저장 및 읽기, 실패 시 명시 | Pass / Fail / N/A |
 
-이전 버전에서 ChatGPT/Gemini의 Drive 저장 및 검색 JSON Import는 사용자 테스트를 통해 확인했습니다. v1.0.1의 목적 중심 검색, 실제 PDF 분석, Excel 누적 저장, 직접 분석 요청 및 Claude는 최종 실사용 검증이 필요합니다. [Skill 테스트 프롬프트](skills/research-lens-ai/examples/test_prompts.md)도 참고하세요.
+이전 버전에서 ChatGPT/Gemini의 Drive 저장 및 검색 JSON Import는 사용자 테스트를 통해 확인했습니다. v1.0.2의 목적 중심 검색, 실제 PDF 분석, Excel 누적 저장, 직접 분석 요청 및 Claude는 최종 실사용 검증이 필요합니다. [Skill 테스트 프롬프트](skills/research-lens-ai/examples/test_prompts.md)도 참고하세요.
 
 ## 9. 수업 핵심 개념
 
