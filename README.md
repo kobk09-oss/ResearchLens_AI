@@ -1,4 +1,4 @@
-# ResearchLens AI | v1.0.2
+# ResearchLens AI | v1.0.3
 
 **Literature Discovery, Evidence Extraction and Research Knowledge Management for Chemical Engineering**
 
@@ -82,7 +82,7 @@ Local JSON만 사용한다면 이 절차를 건너뛰어도 됩니다. Drive를 
 2. Generate Search Request → Copy Request → AI 열기. Skill을 선택한 채팅에 요청을 붙여넣습니다.
 3. AI Skill이 실제 검색을 수행하고 선택한 Storage Mode에 따라 결과 JSON을 자동 생성합니다. **Google Drive:** 승인된 폴더에 신규 JSON 저장을 시도하고 성공한 파일 링크를 반환합니다. **Local JSON:** 다운로드 가능한 JSON을 자동 생성하며, 사용자가 다운로드하여 PC에 저장합니다. Drive 쓰기 권한 또는 파일 생성 도구가 없으면 실패를 명시하고 Local JSON으로 대체합니다.
 4. `02 / Import search results`에서 Drive 파일을 선택하거나 Local Choose File로 다운로드한 JSON을 선택합니다. Choose File은 즉시 불러오며 Import JSON 버튼은 붙여넣기 전용입니다.
-5. `03 / Search results`와 `04 / Technical comparison`에서 논문 제목, DOI, 상세 기술 요약, 선정 근거, IF/JCR 및 비교 내용을 검토합니다. E0~E3은 실제 확인한 자료 범위이며 논문 품질 자체의 등급이 아닙니다.
+5. `03 / Search results`와 `04 / Technical comparison`에서 논문 제목, DOI, 상세 기술 요약, 선정 근거, 저널 선별 근거 및 비교 내용을 검토합니다. E0~E3은 실제 확인한 자료 범위이며 논문 품질 자체의 등급이 아닙니다.
 
 파일명: `Keywords-Search-Mode-YYYYMMDD.json` (한국 날짜, 시간 제외). 알려진 이름 충돌에는 -02, -03을 추가합니다. AI가 규칙을 준수하지 않을 수 있으므로 실제 저장명을 확인합니다.
 
@@ -152,7 +152,7 @@ Analysis JSON을 Dashboard의 Phase 2 파일 선택란에 불러옵니다. 실�
 | 누적 저장 | 기존 행 유지 및 새 근거 추가 | Pass / Fail |
 | Drive (선택) | 승인된 신규 저장 및 읽기, 실패 시 명시 | Pass / Fail / N/A |
 
-이전 버전에서 ChatGPT/Gemini의 Drive 저장 및 검색 JSON Import는 사용자 테스트를 통해 확인했습니다. v1.0.2의 목적 중심 검색, 실제 PDF 분석, Excel 누적 저장, 직접 분석 요청 및 Claude는 최종 실사용 검증이 필요합니다. [Skill 테스트 프롬프트](skills/research-lens-ai/examples/test_prompts.md)도 참고하세요.
+이전 버전에서 ChatGPT/Gemini의 Drive 저장 및 검색 JSON Import는 사용자 테스트를 통해 확인했습니다. v1.0.3의 목적 중심 검색, 실제 PDF 분석, Excel 누적 저장, 직접 분석 요청 및 Claude는 최종 실사용 검증이 필요합니다. [Skill 테스트 프롬프트](skills/research-lens-ai/examples/test_prompts.md)도 참고하세요.
 
 ## 9. 수업 핵심 개념
 
@@ -178,3 +178,6 @@ examples/                  평가용 입력 및 공개 배포 가능한 PDF
 
 - 학번: 2025020511
 - 이름: 고보경
+
+## v1.0.3 안정화 안내
+기본 및 단일 검색 최대 5편. 기술 요약과 평가 근거는 한국어로 작성합니다. JCR Q1 및 JIF ≥ 5는 선호 조건이며 확인되지 않은 지표는 충족으로 간주하지 않습니다. 별도 지표 열은 제거했습니다. 비교표는 HTML이 생성합니다. 추가 검색은 동일 조건으로 기존 DOI를 제외하도록 AI에 요청하고, Import 전에 기존 검색 결과에 추가를 체크합니다. Export JSON으로 파일명을 보정합니다. 잘린 JSON은 복구하지 않습니다. 실제 AI 및 브라우저 통합 검증은 필요합니다.
