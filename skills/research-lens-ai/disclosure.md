@@ -1,0 +1,3 @@
+# ResearchLens AI v0.8.1
+Disable old skill, install research-lens-ai.zip, explicitly select skill in a fresh chat. Use Dashboard prompt; Local JSON default. Download JSON then drop or choose file. Demo JSON is synthetic, not research. Drive mode retains v0.6 OAuth setup (GitHub Pages or localhost:8000; test user and API required), exact folder URL and approval. No secret included. Browser OAuth and live AI execution not verified. Older JSON accepted; missing new fields labeled Legacy Data. Failed v0.6 user JSON not supplied, so exact failure not diagnosed. Phase 2–4 not implemented.
+Drive readonly scope is broader than selected folder; code restricts reads. No unattended external writes.

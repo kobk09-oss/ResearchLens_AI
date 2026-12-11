@@ -1,2 +1,11 @@
-# ResearchLens AI v0.7
-Disable old skill, install research-lens-ai.zip, explicitly select skill in a fresh chat. Use Dashboard prompt; Local JSON default. Download JSON then drop or choose file. Demo JSON is synthetic, not research. Drive mode retains v0.6 OAuth setup (GitHub Pages or localhost:8000; test user and API required), exact folder URL and approval. No secret included. Browser OAuth and live AI execution not verified. Older JSON accepted; missing new fields labeled Legacy Data. Failed v0.6 user JSON not supplied, so exact failure not diagnosed. Phase 2–4 not implemented.
+# ResearchLens AI
+
+Chemical engineering literature discovery and modeling readiness.
+
+[Open dashboard](https://kobk09-oss.github.io/ResearchLens_AI/) · [Install Skill ZIP](downloads/research-lens-ai.zip) · [Roadmap](phases/README.md) · [Disclosure](docs/disclosure.md)
+
+## Phase 1 — v0.8.1
+Disable old skill and install the ZIP. Open dashboard, generate request, execute in AI, import JSON. Google Drive is optional; existing OAuth setup unchanged. Filename: `Keywords-Search-Mode-YYYYMMDD.json`; known collisions append `-02`, `-03`. Demo is synthetic. Phase 2–4 planned, not implemented.
+
+## Validation
+Gemini supplied JSON passes format validation with C02 grade corrected from 아주 높음 to 높음 (88 points). No independent paper verification. Live provider and browser tests pending.
