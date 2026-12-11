@@ -1,6 +1,1 @@
-# Roadmap
-
-- Phase 1: Literature discovery (implemented; live validation pending).
-- Phase 2: PDF/SI extraction and unit-operation readiness (planned).
-- Phase 3: Multi-paper integration and data gaps (planned).
-- Phase 4: Research data register and archiving (planned).
+Phase 1 Search → Phase 2 Evidence Extraction → Phase 3 Selective Research Evidence Library.
