@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.4",
+  "research_keywords": "Synthetic import test",
+  "search_mode": "Full Process",
+  "excluded_publishers": "MDPI",
+  "requested_count": 2,
+  "search_date": "2026-12-11",
+  "search_timestamp": "202612111418",
+  "papers": [
+    {
+      "rank": 1,
+      "id": "C01",
+      "year": 2026,
+      "title": "Synthetic demonstration — not a real paper",
+      "journal": "Demo only",
+      "summary": "Synthetic example for import testing only",
+      "access": "Demo",
+      "publisher": "Demo",
+      "impact_factor": "Not verified",
+      "jcr": "Not verified",
+      "verification": "Synthetic",
+      "doi": null,
+      "source_url": null,
+      "metrics_source": null,
+      "relevance": "보통",
+      "evidence": "E0",
+      "technical_summary": {
+        "objective": "Synthetic example; not research evidence",
+        "technology": "Synthetic example; not research evidence",
+        "configuration": "Synthetic example; not research evidence",
+        "methodology": "Synthetic example; not research evidence",
+        "conditions": "Synthetic example; not research evidence",
+        "results_discussion": "Synthetic example; not research evidence",
+        "quantitative_results": "Synthetic example; not research evidence",
+        "modeling_application": "Synthetic example; not research evidence",
+        "limitations": "Synthetic example; not research evidence"
+      },
+      "selection_rationale": "UI test only",
+      "confidence": "Demo",
+      "access_detail": "No actual source",
+      "evidence_sources": "None",
+      "score_breakdown": {
+        "topic": 25,
+        "technology": 25,
+        "mode": 10,
+        "modeling": 0,
+        "data": 0
+      },
+      "relevance_score": 60,
+      "score_reasons": {
+        "topic": "Synthetic test",
+        "technology": "Synthetic test",
+        "mode": "Synthetic test",
+        "modeling": "Synthetic test",
+        "data": "Synthetic test"
+      }
+    }
+  ],
+  "limitations": "Synthetic only; not research evidence",
+  "search_strategy": "Demo",
+  "recommendations": "Demo"
+}
