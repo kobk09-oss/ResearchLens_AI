@@ -1,0 +1,7 @@
+client_secret*.json
+.env
+.env.*
+*token*.json
+credentials*.json
+*.xlsx
+__pycache__/

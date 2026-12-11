@@ -1,4 +1,4 @@
-# ResearchLens AI | v1.0.0
+# ResearchLens AI | v1.0.1
 
 **Literature Discovery, Evidence Extraction and Research Knowledge Management for Chemical Engineering**
 
@@ -152,7 +152,7 @@ Analysis JSON을 Dashboard의 Phase 2 파일 선택란에 불러옵니다. 실�
 | 누적 저장 | 기존 행 유지 및 새 근거 추가 | Pass / Fail |
 | Drive (선택) | 승인된 신규 저장 및 읽기, 실패 시 명시 | Pass / Fail / N/A |
 
-이전 버전에서 ChatGPT/Gemini의 Drive 저장 및 검색 JSON Import는 사용자 테스트를 통해 확인했습니다. v1.0.0의 목적 중심 검색, 실제 PDF 분석, Excel 누적 저장, 직접 분석 요청 및 Claude는 최종 실사용 검증이 필요합니다. [Skill 테스트 프롬프트](skills/research-lens-ai/examples/test_prompts.md)도 참고하세요.
+이전 버전에서 ChatGPT/Gemini의 Drive 저장 및 검색 JSON Import는 사용자 테스트를 통해 확인했습니다. v1.0.1의 목적 중심 검색, 실제 PDF 분석, Excel 누적 저장, 직접 분석 요청 및 Claude는 최종 실사용 검증이 필요합니다. [Skill 테스트 프롬프트](skills/research-lens-ai/examples/test_prompts.md)도 참고하세요.
 
 ## 9. 수업 핵심 개념
 

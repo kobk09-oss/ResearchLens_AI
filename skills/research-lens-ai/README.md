@@ -1,2 +1,2 @@
-# ResearchLens AI Skill v1.0.0
+# ResearchLens AI Skill v1.0.1
 Install this ZIP in a supported AI Skill environment; disable previous versions. Explicitly select the skill in a new chat. Start from the [Dashboard](https://kobk09-oss.github.io/ResearchLens_AI/) and copy the generated search or analysis request. For analysis attach actual authorized PDF/SI. Search produces schema 0.4 JSON; analysis produces evidence-1.0 JSON. Import results in Dashboard and select evidence for Excel. Drive search storage requires exact private folder and explicit approval; otherwise use local download. See the repository README for full setup and docs/disclosure.md for limits. Live v1.0 end-to-end testing pending.
