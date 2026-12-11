@@ -28,13 +28,13 @@ flowchart TD
  H --> I[Excel 신규 생성 또는 누적]
 ```
 
-HTML은 입력, 결과 조회, 선택 및 Excel 생성 인터페이스입니다. AI 검색과 PDF 분석은 별도 AI 채팅에서 실행합니다. HTML 자체는 AI API를 호출하지 않습니다. JSON이 두 환경 사이의 데이터 전달 형식입니다.
+HTML은 입력, 결과 조회, 선택 및 Excel 생성 인터페이스입니다. 별도 AI API 키 관리와 API 호출 비용을 피하고 기존 AI 채팅 및 Skill 환경을 활용하기 위해, 검색과 PDF 분석은 별도 AI 채팅에서 실행합니다. 요청을 복사하고 JSON을 불러오는 수동 단계가 있지만 별도의 AI API 연동은 필요하지 않습니다. Google Drive 연동에는 Drive API를 사용합니다.
 
 ## 3. 처음 시작하기
 
 ### 3.1 Dashboard 열기
 
-상단 Dashboard 실행 링크를 클릭합니다. 별도 설치 없이 브라우저에서 실행합니다. Local JSON 모드는 다운로드한 HTML에서도 사용할 수 있지만 Google OAuth는 승인된 HTTPS 웹사이트에서 실행해야 합니다. 인터넷 연결은 AI 검색, Drive 인증 및 Excel 라이브러리 로딩에 필요합니다.
+상단 Dashboard 실행 링크를 클릭합니다. 별도 설치 없이 브라우저에서 실행합니다. Google Drive에 검색 결과를 저장하고 불러올 경우에는 상단 GitHub Pages 주소에서 실행하고 4절의 연결 절차를 진행합니다. Local JSON만 사용하면 Drive 인증은 필요하지 않습니다. AI 검색과 Excel 라이브러리(CDN) 로딩에는 인터넷 연결이 필요합니다.
 
 ### 3.2 AI Skill 설치
 
@@ -62,10 +62,6 @@ Local JSON만 사용한다면 이 절차를 건너뛰어도 됩니다. Drive를 
 
 배포본에는 개발자의 공개 OAuth Web Client ID가 설정되어 있어 사용자가 Client ID나 Secret을 입력할 필요는 없습니다. 다만 OAuth 앱이 테스트 상태이면 개발자가 등록한 테스트 사용자만 인증할 수 있습니다. 접근 차단 시 테스트 사용자 등록 및 승인된 웹 Origin을 확인하거나 Local JSON으로 전환하세요. 각 사용자는 자신의 Drive 권한으로 접속하며 개발자의 폴더를 공유받는 방식이 아닙니다.
 
-### 4.3 자체 배포하는 개발자만 필요한 설정
-
-Google Cloud Console에서 Drive API 활성화 → OAuth 동의 화면 설정 및 테스트 사용자 등록 → Web application OAuth Client 생성 → Authorized JavaScript origins에 자신의 GitHub Pages Origin 등록(경로 제외) → index.html의 공개 Client ID 교체. Client Secret이나 토큰은 저장소에 올리지 않습니다. 기존 배포 주소에서 사용하는 일반 사용자는 이 설정을 반복할 필요가 없습니다.
-
 ## 5. Phase 1 — 논문 검색
 
 `01 / Search configuration`에서 AI Provider, Keywords, Objective(선택), Search Mode, 제외 출판사, 논문 수를 설정합니다.
@@ -84,7 +80,7 @@ Google Cloud Console에서 Drive API 활성화 → OAuth 동의 화면 설정 �
 
 1. Local JSON 또는 Google Drive를 선택합니다. Drive는 새 검색 JSON 한 개 저장 동의란을 체크합니다.
 2. Generate Search Request → Copy Request → AI 열기. Skill을 선택한 채팅에 요청을 붙여넣습니다.
-3. AI가 실제 검색을 수행하고 JSON 파일 링크 및 간단한 후속 연구 권장사항을 반환합니다. 저장 실패 시 Local JSON으로 대체합니다.
+3. AI Skill이 실제 검색을 수행하고 선택한 Storage Mode에 따라 결과 JSON을 자동 생성합니다. **Google Drive:** 승인된 폴더에 신규 JSON 저장을 시도하고 성공한 파일 링크를 반환합니다. **Local JSON:** 다운로드 가능한 JSON을 자동 생성하며, 사용자가 다운로드하여 PC에 저장합니다. Drive 쓰기 권한 또는 파일 생성 도구가 없으면 실패를 명시하고 Local JSON으로 대체합니다.
 4. `02 / Import search results`에서 Drive 파일을 선택하거나 Local Choose File로 다운로드한 JSON을 선택합니다. Choose File은 즉시 불러오며 Import JSON 버튼은 붙여넣기 전용입니다.
 5. `03 / Search results`와 `04 / Technical comparison`에서 논문 제목, DOI, 상세 기술 요약, 선정 근거, IF/JCR 및 비교 내용을 검토합니다. E0~E3은 실제 확인한 자료 범위이며 논문 품질 자체의 등급이 아닙니다.
 
@@ -93,7 +89,7 @@ Google Cloud Console에서 Drive API 활성화 → OAuth 동의 화면 설정 �
 ## 6. Phase 2 — 실제 PDF/SI 분석
 
 1. 검색 결과에서 관심 논문을 체크하고 `05 / Selected papers`를 확인합니다.
-2. DOI를 열고 필요하면 소속 기관 계정으로 로그인하여 허용된 PDF 및 SI를 직접 다운로드합니다.
+2. DOI를 열고 필요하면 소속 기관 계정으로 로그인하여 허용된 PDF 및 SI를 직접 다운로드합니다. 기관 로그인 정보와 구독 권한을 보호하고 접근 제한을 우회하지 않기 위해 출판사 API 또는 자동 로그인·다운로드 기능을 구현하지 않았습니다. 사용자가 확보한 문서만 AI에 직접 첨부하며, 첨부 문서는 해당 AI 서비스의 데이터 처리 정책을 따릅니다.
 3. Additional Analysis Request에 추가 질문을 작성할 수 있습니다. Phase 1의 Objective는 분석 요청에 전달됩니다.
 4. Generate Analysis Request → Copy Analysis Request. AI 채팅에 붙여넣고 실제 PDF/SI를 첨부합니다.
 5. AI가 연구 목적에 맞춰 반응식, 시약 조성, 조건, 수율, 과학적 발견 등을 추출하고 `evidence-1.0` Analysis JSON을 다운로드 파일로 제공합니다.
@@ -110,11 +106,53 @@ HTML에 PDF를 넣어 자동 분석하는 방식은 아닙니다. Reported(직�
 
 Excel은 Literature Library(서지정보)와 Research Evidence(선택한 근거, 값, 단위, 목적, DOI, 원문 위치, 메모) 두 시트로 구성됩니다. DOI 및 근거 중복 방지 로직을 포함합니다. PDF 자동 보관이나 Drive Excel 자동 덮어쓰기는 수행하지 않습니다. Excel 처리는 브라우저 내부에서 이루어지며 SheetJS CDN 로딩이 필요합니다.
 
-## 8. 검증 방법 및 현재 상태
+## 8. 동료 평가자용 실습 및 검증 방법
 
-가상 분석 JSON 대신 실제 논문으로 처음부터 끝까지 검증합니다. 위 Phase 1 예시로 검색 → PDF/SI 확보 → Phase 2 분석 → 원문과 수치/반응식/페이지 대조 → 근거 일부만 선택하여 Excel 저장 → 기존 Excel을 다시 불러와 추가 저장 순서로 시험합니다. Skill 자동 호출은 [테스트 프롬프트](skills/research-lens-ai/examples/test_prompts.md)를 참고합니다.
+평가자는 실제 논문을 이용해 아래 세 단계를 독립적으로 검증할 수 있습니다. Drive 인증이 제한되면 Local JSON으로 전체 핵심 기능을 시험할 수 있습니다.
 
-이전 버전에서 ChatGPT/Gemini의 Drive 저장, Dashboard의 Drive 조회 및 검색 JSON Import는 사용자 테스트를 통해 확인했습니다. v1.0.0의 목적 중심 검색, 실제 PDF 분석, Excel 누적 저장, 전체 브라우저 통합 및 Claude는 최종 실사용 검증이 필요합니다. AI별 출력 규격 준수와 유료 원문 접근은 보장되지 않습니다.
+### 8.1 Phase 1 — 검색 실습
+
+| 입력 | 시험값 |
+|---|---|
+| Research Keywords | LFP battery hydrometallurgy method process |
+| Research Objective | Identify hydrometallurgical recycling methods for spent LFP batteries, including reaction equations, reagents, operating temperature, reaction time, solid/liquid ratio and recovery yields. |
+| Search Mode | Full Process |
+| Excluded Publishers | MDPI |
+| Number of Papers | 5 |
+| Storage Mode | Local JSON (또는 승인된 Google Drive) |
+
+3절에 따라 Skill을 설치하고 5절에 따라 검색 요청을 생성·실행한 뒤 JSON을 Dashboard에 불러옵니다. 기대 결과는 목적에 맞는 실제 DOI, 관련성 평가, 기술 비교 및 출처 확인 상태입니다. 논문 수와 순위는 검색 시점 및 접근 범위에 따라 달라질 수 있습니다.
+
+### 8.2 Phase 2 — 실제 PDF 분석 실습 (검색 생략 가능)
+
+[examples/](examples/) 폴더에 개발자가 공개 배포 가능한 LFP 습식 재활용 논문 PDF 약 2편을 추가할 예정입니다. PDF가 아직 없다면 직접 확보한 논문으로 시험할 수 있습니다. 검색 결과에서 선택한 논문을 분석하거나, 검색을 생략하고 Skill을 선택한 AI 채팅에 아래 요청과 실제 PDF 한 편을 첨부합니다.
+
+```text
+ResearchLens AI — Analyze Papers
+Project: LFP battery hydrometallurgy method process
+Research Objective: Identify recycling methods, reaction equations, reagents,
+operating temperature, reaction time, solid/liquid ratio and recovery yields.
+Additional Analysis Request: Distinguish reported reactions from derived reactions.
+Include source PDF filename, page and section/table/figure for each evidence item.
+Identify the attached paper by its actual title and DOI; disclose if DOI is unavailable.
+Return a downloadable evidence-1.0 Analysis JSON.
+```
+
+Analysis JSON을 Dashboard의 Phase 2 파일 선택란에 불러옵니다. 실제 PDF와 추출된 반응식, 조건, 단위, 출처를 대조합니다. 없는 정보는 미보고 또는 미확인으로 표시되어야 합니다. 직접 분석 요청 경로는 평가용이며 실제 실행 검증은 아직 필요합니다.
+
+### 8.3 Phase 3 — 선택 및 누적 저장 실습
+
+근거 1~2개만 체크하고 개인 메모를 입력하여 Excel을 생성합니다. 두 번째 PDF를 분석한 후 기존 Excel을 Existing library에서 선택하고 새 근거를 추가합니다. 기존 행 보존, DOI 연결, 선택하지 않은 근거 제외, 중복 방지를 확인합니다.
+
+| 평가 항목 | 기대 결과 | 평가자 기록 |
+|---|---|---|
+| 검색 및 JSON Import | 실제 문헌과 목적 중심 평가 표시 | Pass / Fail |
+| PDF 분석 | 실제 원문에 근거한 정보 및 위치 표시 | Pass / Fail |
+| 근거 선택 | 체크한 근거만 Excel 저장 | Pass / Fail |
+| 누적 저장 | 기존 행 유지 및 새 근거 추가 | Pass / Fail |
+| Drive (선택) | 승인된 신규 저장 및 읽기, 실패 시 명시 | Pass / Fail / N/A |
+
+이전 버전에서 ChatGPT/Gemini의 Drive 저장 및 검색 JSON Import는 사용자 테스트를 통해 확인했습니다. v1.0.0의 목적 중심 검색, 실제 PDF 분석, Excel 누적 저장, 직접 분석 요청 및 Claude는 최종 실사용 검증이 필요합니다. [Skill 테스트 프롬프트](skills/research-lens-ai/examples/test_prompts.md)도 참고하세요.
 
 ## 9. 수업 핵심 개념
 
@@ -131,6 +169,12 @@ downloads/                 설치용 Skill ZIP
 skills/research-lens-ai/   Skill 지침 및 JSON 규격
 docs/                      보안 및 Drive 권한 문서
 phases/                    개발 단계 설명
+examples/                  평가용 입력 및 공개 배포 가능한 PDF
 ```
 
 구독 논문 PDF, 개인 연구 Excel, OAuth Secret 및 토큰은 공개 Repository에 업로드하지 않습니다.
+
+## 11. 작성자
+
+- 학번: 2025020511
+- 이름: 고보경
