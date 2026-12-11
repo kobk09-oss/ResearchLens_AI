@@ -1,4 +1,4 @@
-# ResearchLens AI | v1.0.3
+# ResearchLens AI | v1.0.5
 
 **Literature Discovery, Evidence Extraction and Research Knowledge Management for Chemical Engineering**
 
@@ -101,7 +101,7 @@ HTML에 PDF를 넣어 자동 분석하는 방식은 아닙니다. Reported(직�
 
 1. Phase 2 결과에서 보관할 근거만 체크합니다. 필요한 경우 개인 연구 메모를 입력합니다.
 2. `07 / Phase 3 — Research Evidence Library`에서 Save Selected Evidence to Excel을 클릭합니다.
-3. 생성된 Research_Evidence_Library.xlsx를 원하는 위치에 보관합니다.
+3. 생성된 Keywords-Search-Mode-YYYYMMDD.xlsx를 원하는 위치에 보관합니다.
 4. 다음 분석부터 Existing library에서 이전 ResearchLens Excel을 선택한 후 새 근거를 저장합니다. 누적된 새 파일이 다운로드되며 기존 원본은 수정하지 않습니다.
 
 Excel은 Literature Library(서지정보)와 Research Evidence(선택한 근거, 값, 단위, 목적, DOI, 원문 위치, 메모) 두 시트로 구성됩니다. DOI 및 근거 중복 방지 로직을 포함합니다. PDF 자동 보관이나 Drive Excel 자동 덮어쓰기는 수행하지 않습니다. Excel 처리는 브라우저 내부에서 이루어지며 SheetJS CDN 로딩이 필요합니다.
@@ -152,7 +152,7 @@ Analysis JSON을 Dashboard의 Phase 2 파일 선택란에 불러옵니다. 실�
 | 누적 저장 | 기존 행 유지 및 새 근거 추가 | Pass / Fail |
 | Drive (선택) | 승인된 신규 저장 및 읽기, 실패 시 명시 | Pass / Fail / N/A |
 
-이전 버전에서 ChatGPT/Gemini의 Drive 저장 및 검색 JSON Import는 사용자 테스트를 통해 확인했습니다. v1.0.3의 목적 중심 검색, 실제 PDF 분석, Excel 누적 저장, 직접 분석 요청 및 Claude는 최종 실사용 검증이 필요합니다. [Skill 테스트 프롬프트](skills/research-lens-ai/examples/test_prompts.md)도 참고하세요.
+이전 버전에서 ChatGPT/Gemini의 Drive 저장 및 검색 JSON Import는 사용자 테스트를 통해 확인했습니다. v1.0.5의 목적 중심 검색, 실제 PDF 분석, Excel 누적 저장, 직접 분석 요청 및 Claude는 최종 실사용 검증이 필요합니다. [Skill 테스트 프롬프트](skills/research-lens-ai/examples/test_prompts.md)도 참고하세요.
 
 ## 9. 수업 핵심 개념
 
@@ -179,5 +179,11 @@ examples/                  평가용 입력 및 공개 배포 가능한 PDF
 - 학번: 2025020511
 - 이름: 고보경
 
-## v1.0.3 안정화 안내
+## v1.0.5 안정화 안내
 기본 및 단일 검색 최대 5편. 기술 요약과 평가 근거는 한국어로 작성합니다. JCR Q1 및 JIF ≥ 5는 선호 조건이며 확인되지 않은 지표는 충족으로 간주하지 않습니다. 별도 지표 열은 제거했습니다. 비교표는 HTML이 생성합니다. 추가 검색은 동일 조건으로 기존 DOI를 제외하도록 AI에 요청하고, Import 전에 기존 검색 결과에 추가를 체크합니다. Export JSON으로 파일명을 보정합니다. 잘린 JSON은 복구하지 않습니다. 실제 AI 및 브라우저 통합 검증은 필요합니다.
+
+## v1.0.5 Phase 2/3 안내
+논문 체크는 선택 사항입니다. PDF/SI를 AI에 첨부하고 Copy Analysis Request로 복사한 요청을 실행하세요. Drive 모드에서는 분석 JSON 저장도 별도 승인 후 AI가 수행하며 실패 시 Local JSON으로 반환합니다. Dashboard는 읽기 전용입니다. Source는 논문 제목을 표시하고 실제 파일명은 JSON 및 Excel에 보존합니다. 신규 Excel은 원래 paper_id를 유지하며 기존 DOI 또는 ID 충돌 시 매핑을 표시합니다.
+
+
+Phase 3 Excel 파일명은 연구 키워드-검색 모드-저장일(한국 시간).xlsx 형식입니다. Skill은 v1.0.4 그대로 사용합니다.
